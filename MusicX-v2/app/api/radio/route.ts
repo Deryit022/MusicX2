@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";
+export async function GET(){try{const r=await fetch("https://de1.api.radio-browser.info/json/stations/topvote/20",{headers:{"User-Agent":"MusicX/2.0"},next:{revalidate:600}});const d=await r.json();return NextResponse.json({results:(d||[]).map((s:any)=>({id:"radio-"+s.stationuuid,title:s.name,artist:s.country||s.state||"Live radio",provider:"Radio Browser",image:s.favicon||undefined,audio:s.url_resolved||s.url,playable:!!(s.url_resolved||s.url),link:s.homepage}))})}catch{return NextResponse.json({results:[]})}}
